@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula Notes</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Libraries CSS -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" id="hljs-theme">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="app" class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-meteor"></i>
+                    <span>Nebula</span>
+                </div>
+                <button id="toggle-sidebar" class="icon-btn" title="Collapse Sidebar">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search notes...">
+            </div>
+
+            <div class="sidebar-nav">
+                <button class="nav-item active" data-filter="all">
+                    <i class="fa-regular fa-note-sticky"></i> All Notes
+                </button>
+                <button class="nav-item" data-filter="favorites">
+                    <i class="fa-regular fa-star"></i> Favorites
+                </button>
+                <button class="nav-item" data-filter="trash">
+                    <i class="fa-regular fa-trash-can"></i> Trash
+                </button>
+            </div>
+
+            <div class="categories-section">
+                <div class="section-header">
+                    <span>Folders</span>
+                    <button id="add-folder-btn" class="icon-btn-small"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div id="folder-list" class="folder-list">
+                    <!-- Folders injected here -->
+                </div>
+            </div>
+
+            <div class="tags-section">
+                <div class="section-header">
+                    <span>Tags</span>
+                </div>
+                <div id="tag-list" class="tag-list">
+                    <!-- Tags injected here -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="settings-btn" class="icon-btn"><i class="fa-solid fa-gear"></i></button>
+                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </aside>
+
+        <!-- Note List Panel (Middle) -->
+        <div class="note-list-panel" id="note-list-panel">
+            <div class="panel-header">
+                <h2 id="current-view-title">All Notes</h2>
+                <div class="panel-actions">
+                    <button id="create-note-btn" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i> New
+                    </button>
+                </div>
+            </div>
+            <div id="notes-container" class="notes-container">
+                <!-- Note items injected here -->
+            </div>
+        </div>
+
+        <!-- Editor Area (Right) -->
+        <main class="editor-area" id="editor-area">
+            <div class="editor-toolbar">
+                <div class="note-meta">
+                    <input type="text" id="note-title" placeholder="Untitled Note" class="note-title-input">
+                    <div class="note-info">
+                        <span id="last-edited">Edited just now</span>
+                        <button id="favorite-btn" class="icon-btn"><i class="fa-regular fa-star"></i></button>
+                    </div>
+                </div>
+                <div class="toolbar-actions">
+                    <button id="toggle-preview-btn" class="icon-btn active" title="Toggle Preview">
+                        <i class="fa-solid fa-columns"></i>
+                    </button>
+                    <div class="dropdown">
+                        <button id="export-btn" class="icon-btn" title="Export">
+                            <i class="fa-solid fa-file-export"></i>
+                        </button>
+                        <div class="dropdown-content" id="export-dropdown">
+                            <a href="#" data-type="pdf">PDF</a>
+                            <a href="#" data-type="html">HTML</a>
+                            <a href="#" data-type="md">Markdown</a>
+                        </div>
+                    </div>
+                    <button id="info-btn" class="icon-btn" title="Info">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="split-view">
+                <div class="editor-pane">
+                    <textarea id="markdown-input" placeholder="Start writing..."></textarea>
+                </div>
+                <div class="preview-pane" id="preview-output">
+                    <!-- Rendered Markdown -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Settings Modal, Export Modal, etc. will be dynamically injected or static here -->
+    </div>
+
+    <!-- Libraries JS -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- App JS -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
